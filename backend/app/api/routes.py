@@ -48,12 +48,14 @@ DOCUMENT_RECOMMENDATIONS = {
         "Medical reports, injury records, or hospital bills",
         "Messages, emails, call logs, or written threats",
         "Income records, bank statements, or expense receipts",
+        "Police complaint, FIR, or Protection Officer report",
     ],
     "cybercrime": [
         "Bank statements or unauthorized transaction records",
         "Screenshots of fraudulent messages, websites, or profiles",
         "Account recovery notices, emails, or device alerts",
         "Written complaint or acknowledgement from your bank or platform",
+        "Identity or account ownership proof",
     ],
 }
 
@@ -234,7 +236,12 @@ async def analyze_issue(payload: AnalyzeRequest) -> AnalysisResponse:
             ),
         )
 
-    records = retrieve_legal_knowledge(payload.issue, category=category)
+    try:
+        records = retrieve_legal_knowledge(payload.issue, category=category)
+    except ValueError as exc:
+        if "category must be one of" not in str(exc):
+            raise
+        records = []
     generated: GeneratedAnalysis | None = None
     llm_status: LLMResponseStatus = "not_used"
     llm_message = (

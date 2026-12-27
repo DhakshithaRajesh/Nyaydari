@@ -152,6 +152,26 @@ test("matches a threatening message record for family and domestic violence", ()
   assert.equal(result.status, "matched");
 });
 
+test("matches a threatening email with header fields for family and domestic violence", () => {
+  const result = verifyDocumentType(
+    "family_domestic_violence",
+    "Messages, emails, call logs, or written threats",
+    "From: spouse@example.com Subject: Warning I will kick you out and hurt you if you do not bring dowry money.",
+  );
+
+  assert.equal(result.status, "matched");
+});
+
+test("matches a Police complaint or Protection Officer report for family and domestic violence", () => {
+  const result = verifyDocumentType(
+    "family_domestic_violence",
+    "Police complaint, FIR, or Protection Officer report",
+    "Domestic Incident Report filed with the Protection Officer on 14 May regarding domestic violence and harassment. Complaint number 2026-114.",
+  );
+
+  assert.equal(result.status, "matched");
+});
+
 test("matches an unauthorized transaction record for cybercrime", () => {
   const result = verifyDocumentType(
     "cybercrime",
@@ -162,11 +182,61 @@ test("matches an unauthorized transaction record for cybercrime", () => {
   assert.equal(result.status, "matched");
 });
 
+test("does not false-match an ordinary bank statement as unauthorized cybercrime transactions", () => {
+  const result = verifyDocumentType(
+    "cybercrime",
+    "Bank statements or unauthorized transaction records",
+    "Bank statement for April. Account number 1234. Debit 500 at grocery store. Balance 12,000. Date 05 April.",
+  );
+
+  assert.notEqual(result.status, "matched");
+});
+
 test("matches a fraudulent message screenshot for cybercrime", () => {
   const result = verifyDocumentType(
     "cybercrime",
     "Screenshots of fraudulent messages, websites, or profiles",
     "Screenshot of phishing SMS link requesting OTP and KYC update to avoid account block.",
+  );
+
+  assert.equal(result.status, "matched");
+});
+
+test("does not false-match a normal email containing a URL as a fraudulent screenshot", () => {
+  const result = verifyDocumentType(
+    "cybercrime",
+    "Screenshots of fraudulent messages, websites, or profiles",
+    "Email newsletter with link https://example.com/updates for your account settings and weekly message.",
+  );
+
+  assert.notEqual(result.status, "matched");
+});
+
+test("does not confuse a phishing OTP SMS with an account recovery alert", () => {
+  const result = verifyDocumentType(
+    "cybercrime",
+    "Account recovery notices, emails, or device alerts",
+    "SMS phishing alert: share your OTP immediately to keep your account active and verify your KYC.",
+  );
+
+  assert.notEqual(result.status, "matched");
+});
+
+test("matches an account recovery security alert with email headers", () => {
+  const result = verifyDocumentType(
+    "cybercrime",
+    "Account recovery notices, emails, or device alerts",
+    "From: security@example.com Subject: New sign-in from unrecognized device. Unauthorized access detected on your account. If this was not you, secure your account.",
+  );
+
+  assert.equal(result.status, "matched");
+});
+
+test("matches identity or account ownership proof for cybercrime", () => {
+  const result = verifyDocumentType(
+    "cybercrime",
+    "Identity or account ownership proof",
+    "PAN card and registered email ownership record linked to account holder name for identity verification.",
   );
 
   assert.equal(result.status, "matched");

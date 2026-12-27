@@ -164,11 +164,11 @@ complaint_text,category
 "I have been experiencing emotional abuse and intimidation from my spouse ever since we got married.",family_domestic_violence
 "My partner took away my debit card and salary and threatens physical harm if I question him.",family_domestic_violence
 "My brother-in-law and husband constantly harass me at home over household chores and demand money from my parents.",family_domestic_violence
-"I fled my home with my child after an incident of domestic violence and need information on seeking protection.",family_domestic_violence
+"I fled my home with my child after an incident of domestic violence and am looking for information on seeking protection.",family_domestic_violence
 "My spouse follows me to work, yells at me in public, and threatens to harm me if I file a complaint.",family_domestic_violence
 "My husband forbids me from working or studying and uses threats to force me to obey his family.",family_domestic_violence
 "After repeated episodes of domestic abuse, I moved to a relative's house because I did not feel safe returning.",family_domestic_violence
-"My partner destroyed my personal phone so I could not call for help during an abusive argument.",family_domestic_violence
+"My partner destroyed my personal phone so I could not reach emergency services during an abusive argument.",family_domestic_violence
 "My estranged husband has not paid monthly maintenance for me and our two children for the past four months.",family_domestic_violence
 "I have been living separately from my spouse and he refuses to contribute toward our child's school fees and medical care.",family_domestic_violence
 "My spouse agreed to pay interim maintenance during our separation but stopped sending money without explanation.",family_domestic_violence
@@ -185,22 +185,22 @@ complaint_text,category
 "I am an elderly parent asking for regular maintenance from my sons who do not support me financially.",family_domestic_violence
 "My ex-spouse missed several consecutive maintenance installments and ignores messages requesting payment.",family_domestic_violence
 "My husband moved out of the family home and refuses to pay household expenses for the children still living with me.",family_domestic_violence
-"My spouse will not let me spend weekends with our child even though we had discussed a shared visitation schedule.",family_domestic_violence
-"My husband and I are separating and we strongly disagree over who should have primary custody of our daughter.",family_domestic_violence
-"My in-laws refuse to return my jewelry and wedding gifts after I moved out following a marital dispute.",family_domestic_violence
-"My siblings are trying to exclude me from my share of the family's inherited ancestral property after our parents passed away.",family_domestic_violence
-"My spouse withdrew money from our joint family bank account without telling me during our separation.",family_domestic_violence
-"We are going through a divorce dispute and my spouse refuses to share copies of our marriage and family documents.",family_domestic_violence
-"My parents-in-law keep calling my workplace to pressure me into dropping our family dispute.",family_domestic_violence
-"My relative occupied our shared ancestral house and refuses to let the rest of the family discuss dividing the property.",family_domestic_violence
-"My ex-spouse took our child out of town without informing me and will not tell me when they will return.",family_domestic_violence
-"I am involved in a family property dispute with my cousins over land left behind by our grandfather.",family_domestic_violence
-"My husband refuses to return my passport and personal educational certificates after we decided to live apart.",family_domestic_violence
-"Ongoing arguments with my extended family over inheritance shares have escalated into constant verbal conflicts.",family_domestic_violence
-"My spouse and I disagree on moving our child to a new city and changing schools during our custody dispute.",family_domestic_violence
-"After my divorce, my former in-laws continue to harass my parents and demand items from the wedding.",family_domestic_violence
-"My brother sold part of our undivided family land without the consent of the other legal heirs.",family_domestic_violence
-"My husband filed a separation notice while withholding access to our shared household belongings and savings records.",family_domestic_violence
+"My husband threw my clothes outside and threatened to divorce me immediately if I do not bring cash from my parents.",family_domestic_violence
+"I have been facing constant threats and coercion from my spouse to hand over my monthly salary as soon as it arrives.",family_domestic_violence
+"My in-laws refuse to return my personal gold jewelry and stridhan after forcing me to leave the shared marital home.",family_domestic_violence
+"I am seeking a protection order because my spouse repeatedly shows up at my doorstep yelling threats and banging on the door.",family_domestic_violence
+"My spouse withdrew all money from our joint household account and left me with no funds for food or rent during our separation.",family_domestic_violence
+"My mother-in-law and husband stopped allowing me to cook in the kitchen and locked away essential household groceries.",family_domestic_violence
+"My parents-in-law keep calling my workplace to threaten me and demand that I withdraw my domestic violence complaint.",family_domestic_violence
+"I am seeking a residence order because my husband and his family are trying to forcibly evict me from our shared house.",family_domestic_violence
+"My spouse slapped me in front of neighbors after I refused to borrow money from my brother to satisfy his family's demands.",family_domestic_violence
+"My husband deliberately cut off the electricity and water supply to the room where my child and I stay in the shared home.",family_domestic_violence
+"My husband refuses to return my passport and educational certificates to stop me from working after repeated domestic abuse.",family_domestic_violence
+"My elderly widowed mother is not receiving any financial support from her employed sons for food, shelter, and medicines.",family_domestic_violence
+"My husband regularly monitors my phone calls, insults my character, and threatens physical harm if I contact a helpline.",family_domestic_violence
+"After my divorce, my former in-laws continue to harass my parents and threaten violence over unpaid dowry demands.",family_domestic_violence
+"I am a dependent homemaker whose spouse deserted the home and refuses to pay monthly maintenance or utility bills.",family_domestic_violence
+"My husband filed a notice after forcing me out of the shared home while withholding my personal savings records and basic support.",family_domestic_violence
 "I clicked a link in an SMS claiming to be my bank and scammers drained money from my account using an OTP.",cybercrime
 "Someone posing as a customer care agent tricked me into scanning a QR code and stole money via UPI.",cybercrime
 "I paid an advance fee for a work-from-home job advertised online, and the recruiters disappeared after taking the money.",cybercrime

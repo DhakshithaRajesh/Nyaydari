@@ -1,21 +1,23 @@
 {
   "dataset": {
-    "path": "C:\\Users\\Dharma\\legal-assistance-system\\backend\\data\\legal_complaints.csv",
+    "path": "/Users/dhakshitharajesh/Downloads/Nyaydari/backend/data/legal_complaints.csv",
     "synthetic": true,
     "disclaimer": "All examples are synthetic and created for model development. They are not legal advice or representative of real complaints.",
-    "examples": 152,
+    "examples": 252,
     "category_counts": {
       "employment": 51,
       "rental_property": 51,
-      "consumer": 50
+      "consumer": 50,
+      "family_domestic_violence": 50,
+      "cybercrime": 50
     }
   },
   "evaluation": {
     "preliminary": true,
     "disclaimer": "Metrics are preliminary results on a held-out split of synthetic data. They do not estimate real-world accuracy.",
     "split": {
-      "train_examples": 121,
-      "test_examples": 31,
+      "train_examples": 201,
+      "test_examples": 51,
       "test_size": 0.2,
       "stratified": true,
       "random_state": 42
@@ -23,38 +25,48 @@
     "uncertainty_validation": {
       "method": "5-fold stratified cross-validation on the training partition only",
       "target_selective_precision": 0.95,
-      "threshold": 0.36121914464676125,
-      "examples": 121,
-      "accepted": 112,
-      "rejected": 9,
-      "coverage": 0.9256198347107438,
-      "selective_precision": 0.9553571428571429,
+      "threshold": 0.24387203210531044,
+      "examples": 201,
+      "accepted": 188,
+      "rejected": 13,
+      "coverage": 0.9353233830845771,
+      "selective_precision": 0.9521276595744681,
       "rejected_by_actual_category": {
         "employment": {
           "examples": 40,
-          "rejected": 4,
-          "rejection_rate": 0.1
+          "rejected": 7,
+          "rejection_rate": 0.175
         },
         "rental_property": {
           "examples": 41,
-          "rejected": 3,
-          "rejection_rate": 0.07317073170731707
+          "rejected": 2,
+          "rejection_rate": 0.04878048780487805
         },
         "consumer": {
           "examples": 40,
-          "rejected": 2,
-          "rejection_rate": 0.05
+          "rejected": 3,
+          "rejection_rate": 0.075
+        },
+        "family_domestic_violence": {
+          "examples": 40,
+          "rejected": 1,
+          "rejection_rate": 0.025
+        },
+        "cybercrime": {
+          "examples": 40,
+          "rejected": 0,
+          "rejection_rate": 0.0
         }
       },
       "note": "The maximum class probability is a model score, not a calibrated probability. This threshold is a cautious prototype setting, not a legally validated boundary."
     },
     "uncertainty_test": {
-      "threshold_fixed_from_training_only_validation": 0.36121914464676125,
-      "examples": 31,
-      "accepted": 29,
-      "rejected": 2,
-      "coverage": 0.9354838709677419,
-      "selective_accuracy": 0.8620689655172413,
+      "threshold_fixed_from_training_only_validation": 0.24387203210531044,
+      "examples": 51,
+      "accepted": 50,
+      "rejected": 1,
+      "coverage": 0.9803921568627451,
+      "selective_accuracy": 0.96,
       "rejected_by_actual_category": {
         "employment": {
           "examples": 11,
@@ -68,70 +80,114 @@
         },
         "consumer": {
           "examples": 10,
-          "rejected": 1,
-          "rejection_rate": 0.1
+          "rejected": 0,
+          "rejection_rate": 0.0
+        },
+        "family_domestic_violence": {
+          "examples": 10,
+          "rejected": 0,
+          "rejection_rate": 0.0
+        },
+        "cybercrime": {
+          "examples": 10,
+          "rejected": 0,
+          "rejection_rate": 0.0
         }
       },
       "note": "This held-out result evaluates the threshold selected before testing; the test set did not participate in threshold selection."
     },
-    "accuracy": 0.8064516129032258,
-    "precision_macro": 0.8518518518518517,
-    "recall_macro": 0.8090909090909091,
-    "f1_macro": 0.8078431372549021,
+    "accuracy": 0.9411764705882353,
+    "precision_macro": 0.9484848484848485,
+    "recall_macro": 0.9436363636363637,
+    "f1_macro": 0.9417680565048986,
     "classification_report": {
       "employment": {
-        "precision": 0.8888888888888888,
-        "recall": 0.7272727272727273,
-        "f1-score": 0.8,
+        "precision": 1.0,
+        "recall": 0.8181818181818182,
+        "f1-score": 0.9,
         "support": 11.0
       },
       "rental_property": {
-        "precision": 0.6666666666666666,
+        "precision": 0.9090909090909091,
         "recall": 1.0,
-        "f1-score": 0.8,
+        "f1-score": 0.9523809523809523,
         "support": 10.0
       },
       "consumer": {
         "precision": 1.0,
-        "recall": 0.7,
-        "f1-score": 0.8235294117647058,
+        "recall": 0.9,
+        "f1-score": 0.9473684210526315,
         "support": 10.0
       },
-      "accuracy": 0.8064516129032258,
+      "family_domestic_violence": {
+        "precision": 0.8333333333333334,
+        "recall": 1.0,
+        "f1-score": 0.9090909090909091,
+        "support": 10.0
+      },
+      "cybercrime": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 10.0
+      },
+      "accuracy": 0.9411764705882353,
       "macro avg": {
-        "precision": 0.8518518518518517,
-        "recall": 0.8090909090909091,
-        "f1-score": 0.8078431372549021,
-        "support": 31.0
+        "precision": 0.9484848484848485,
+        "recall": 0.9436363636363637,
+        "f1-score": 0.9417680565048986,
+        "support": 51.0
       },
       "weighted avg": {
-        "precision": 0.8530465949820788,
-        "recall": 0.8064516129032258,
-        "f1-score": 0.8075901328273245,
-        "support": 31.0
+        "precision": 0.9494949494949495,
+        "recall": 0.9411764705882353,
+        "f1-score": 0.9409490750048026,
+        "support": 51.0
       }
     },
     "confusion_matrix": {
       "labels": [
         "employment",
         "rental_property",
-        "consumer"
+        "consumer",
+        "family_domestic_violence",
+        "cybercrime"
       ],
       "values": [
         [
-          8,
-          3,
+          9,
+          1,
+          0,
+          1,
           0
         ],
         [
           0,
           10,
+          0,
+          0,
           0
         ],
         [
+          0,
+          0,
+          9,
           1,
-          2,
-          7
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          10,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          10
         ]
       ]
     }

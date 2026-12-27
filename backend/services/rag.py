@@ -22,8 +22,6 @@ _CATEGORY_MAP = {
     "consumer": "consumer",
     "employment": "employment",
     "rental_property": "property",
-    "family_domestic_violence": "family_domestic_violence",
-    "cybercrime": "cybercrime",
 }
 
 
@@ -87,8 +85,7 @@ def retrieve_legal_knowledge(
     if category is not None:
         if not isinstance(category, str) or category not in _CATEGORY_MAP:
             raise ValueError(
-                "category must be one of: consumer, employment, rental_property, "
-                "family_domestic_violence, cybercrime."
+                "category must be one of: consumer, employment, rental_property."
             )
         knowledge_category = _CATEGORY_MAP[category]
     else:

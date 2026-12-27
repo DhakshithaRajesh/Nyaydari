@@ -140,6 +140,19 @@ legal outcomes, or legal provisions. The current dataset has 252 examples (51 em
 51 rental/property, 50 consumer, 50 family/domestic violence, and 50 cybercrime). These examples are small and synthetic; they do not
 represent the language or diversity of real complaints.
 
+### Scope of `family_domestic_violence`
+
+To match the curated legal provisions (Protection of Women from Domestic Violence Act, 2005
+sections 3, 12, 18, and 20; Bharatiya Nagarik Suraksha Sanhita, 2023 section 144), the
+`family_domestic_violence` category currently covers:
+
+- **Supported:** physical, verbal, emotional, sexual, and economic domestic abuse (including
+  dowry harassment, withholding stridhan/essential documents or household resources, and
+  shared-household protection/residence issues), plus maintenance claims for wives, dependent
+  children, and elderly parents unable to maintain themselves.
+- **Out of scope:** divorce petitions, child custody or visitation disputes, ancestral
+  property or land partition, inheritance/will disputes, and adoption matters.
+
 From the `backend` directory, install the declared dependencies and train/evaluate:
 
 ```powershell
