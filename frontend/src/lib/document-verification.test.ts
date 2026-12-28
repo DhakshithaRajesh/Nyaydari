@@ -242,6 +242,66 @@ test("matches identity or account ownership proof for cybercrime", () => {
   assert.equal(result.status, "matched");
 });
 
+test("matches shared household or residence proof for family and domestic violence", () => {
+  const result = verifyDocumentType(
+    "family_domestic_violence",
+    "Proof of shared household or residence",
+    "Electricity bill showing shared household residential address, consumer number 88210, billing period May 2026.",
+  );
+
+  assert.equal(result.status, "matched");
+});
+
+test("matches proof of stridhan, jewelry, or withheld personal items", () => {
+  const result = verifyDocumentType(
+    "family_domestic_violence",
+    "Proof of stridhan, jewelry, or withheld personal items",
+    "Gold jewelry purchase invoice and wedding list of articles (stridhan) showing 45 grams hallmark ornaments withheld by in-laws.",
+  );
+
+  assert.equal(result.status, "matched");
+});
+
+test("matches existing court or maintenance orders", () => {
+  const result = verifyDocumentType(
+    "family_domestic_violence",
+    "Existing court or maintenance orders",
+    "Family Court interim maintenance order directed respondent to pay monthly maintenance under section 144 BNSS. Case number MC 112/2026.",
+  );
+
+  assert.equal(result.status, "matched");
+});
+
+test("matches unauthorized loan, credit card, or tax notices for cybercrime", () => {
+  const result = verifyDocumentType(
+    "cybercrime",
+    "Unauthorized loan, credit card, or tax notices",
+    "CIBIL credit report alert showing unauthorized instant personal loan account opened fraudulently using PAN details.",
+  );
+
+  assert.equal(result.status, "matched");
+});
+
+test("does not false-match an ordinary tax or store receipt as an unauthorized loan notice", () => {
+  const result = verifyDocumentType(
+    "cybercrime",
+    "Unauthorized loan, credit card, or tax notices",
+    "Store invoice for coffee machine paid via debit card on 10 June. Total amount 4,500.",
+  );
+
+  assert.notEqual(result.status, "matched");
+});
+
+test("matches telecom, SIM, or device compromise records for cybercrime", () => {
+  const result = verifyDocumentType(
+    "cybercrime",
+    "Telecom, SIM, or device compromise records",
+    "Telecom carrier notice confirming unauthorized SIM swap and duplicate SIM replacement on mobile number. Date 14 June, ticket 99812.",
+  );
+
+  assert.equal(result.status, "matched");
+});
+
 test("readiness counts only matched document types and retains the full denominator", () => {
   const result = calculateDocumentReadiness(
     ["Agreement", "Payment proof", "Email", "Repair record", "Notice"],

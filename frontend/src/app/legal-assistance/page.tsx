@@ -142,11 +142,16 @@ const documentReasons: Record<string, string> = {
   "Messages, emails, call logs, or written threats": "May provide a dated record of abusive or threatening communications.",
   "Income records, bank statements, or expense receipts": "May help document household expenses and support needs for maintenance.",
   "Police complaint, FIR, or Protection Officer report": "May record when the abuse was reported to police, a Protection Officer, or a helpline.",
+  "Proof of shared household or residence": "May help establish that you lived in the shared household involved in the dispute.",
+  "Proof of stridhan, jewelry, or withheld personal items": "May help list or verify jewelry, wedding gifts, or personal documents being withheld.",
+  "Existing court or maintenance orders": "May help show prior protection, residence, or maintenance directions and any missed payments.",
   "Bank statements or unauthorized transaction records": "May help document the disputed transfers, amounts, and transaction IDs.",
   "Screenshots of fraudulent messages, websites, or profiles": "May preserve details of the scam, fake account, or harassing content.",
   "Account recovery notices, emails, or device alerts": "May help show unauthorized logins, password resets, or identity misuse.",
   "Written complaint or acknowledgement from your bank or platform": "May provide a record of when you reported the incident and any response.",
   "Identity or account ownership proof": "May help establish that the compromised account or misused identity belongs to you.",
+  "Unauthorized loan, credit card, or tax notices": "May help document fraudulent credit accounts, loans, or tax records opened in your name.",
+  "Telecom, SIM, or device compromise records": "May help show SIM-swap activity, remote-access intrusion, or network/IP details.",
 };
 
 function getCategoryLabel(category: string | null | undefined) {

@@ -49,6 +49,9 @@ DOCUMENT_RECOMMENDATIONS = {
         "Messages, emails, call logs, or written threats",
         "Income records, bank statements, or expense receipts",
         "Police complaint, FIR, or Protection Officer report",
+        "Proof of shared household or residence",
+        "Proof of stridhan, jewelry, or withheld personal items",
+        "Existing court or maintenance orders",
     ],
     "cybercrime": [
         "Bank statements or unauthorized transaction records",
@@ -56,6 +59,8 @@ DOCUMENT_RECOMMENDATIONS = {
         "Account recovery notices, emails, or device alerts",
         "Written complaint or acknowledgement from your bank or platform",
         "Identity or account ownership proof",
+        "Unauthorized loan, credit card, or tax notices",
+        "Telecom, SIM, or device compromise records",
     ],
 }
 

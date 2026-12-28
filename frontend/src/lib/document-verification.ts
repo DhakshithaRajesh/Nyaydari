@@ -34,6 +34,9 @@ const checklistByCategory: Record<string, readonly string[]> = {
     "Messages, emails, call logs, or written threats",
     "Income records, bank statements, or expense receipts",
     "Police complaint, FIR, or Protection Officer report",
+    "Proof of shared household or residence",
+    "Proof of stridhan, jewelry, or withheld personal items",
+    "Existing court or maintenance orders",
   ],
   cybercrime: [
     "Bank statements or unauthorized transaction records",
@@ -41,6 +44,8 @@ const checklistByCategory: Record<string, readonly string[]> = {
     "Account recovery notices, emails, or device alerts",
     "Written complaint or acknowledgement from your bank or platform",
     "Identity or account ownership proof",
+    "Unauthorized loan, credit card, or tax notices",
+    "Telecom, SIM, or device compromise records",
   ],
 };
 
@@ -221,6 +226,33 @@ const rulesByCategory: Record<string, Record<string, DocumentRule>> = {
         /\b(?:complainant|respondent|reported|filed|date|acknowledg\w*|signed)\b/i,
       ],
     },
+    "Proof of shared household or residence": {
+      label: "shared household or residence proof",
+      requiredIndicators: [0, 1],
+      indicators: [
+        /\b(?:shared household|residence proof|address proof|ration card|utility bill|electricity bill|water bill|gas bill|rental agreement|lease agreement|tenancy agreement|property deed|voter id|aadhaar|domicile)\b/i,
+        /\b(?:address|residence|residing|household|flat|apartment|house|tenant|owner|joint|marital home)\b/i,
+        /\b(?:date|period|bill number|consumer number|meter|spouse|husband|wife|family|issued)\b/i,
+      ],
+    },
+    "Proof of stridhan, jewelry, or withheld personal items": {
+      label: "proof of stridhan, jewelry, or withheld personal items",
+      requiredIndicators: [0, 1],
+      indicators: [
+        /\b(?:stridhan|streedhan|jewelry|jewellery|gold|ornament\w*|wedding gift\w*|dowry list|list of articles|passport|educational certificate\w*|degree certificate|original certificate\w*|personal item\w*)\b/i,
+        /\b(?:receipt|invoice|bill|list|inventory|photograph|photo|marriage|wedding|withheld|retained|refus\w*\s+to\s+return|copy|serial|hallmark|carat|grams?)\b/i,
+        /\b(?:spouse|husband|wife|in-laws|mother-in-law|father-in-law|value|amount|weight|date|name|issued)\b/i,
+      ],
+    },
+    "Existing court or maintenance orders": {
+      label: "court or maintenance order",
+      requiredIndicators: [0, 1],
+      indicators: [
+        /\b(?:court order|interim order|maintenance order|protection order|residence order|family court|magistrate|judicial order|ex[\s-]?parte order|decree|judgment|order sheet)\b/i,
+        /\b(?:maintenance|alimony|interim|protection|residence|domestic violence|section 125|section 144|bnss|pwdva|directed|ordered|pay|monthly)\b/i,
+        /\b(?:case number|petition|crl\.?m|mc no|hon'ble|judge|magistrate|petitioner|respondent|dated|date|signed)\b/i,
+      ],
+    },
   },
   cybercrime: {
     "Bank statements or unauthorized transaction records": {
@@ -270,6 +302,24 @@ const rulesByCategory: Record<string, Record<string, DocumentRule>> = {
         /\b(?:aadhaar|pan card|passport|voter id|driving licen[cs]e|account ownership|registered mobile|registered email|kyc document|domain ownership|profile id)\b/i,
         /\b(?:holder|owner|name|verified|linked to|registered|issued by|account number|id number)\b/i,
         /\b(?:identity|address|date of birth|email|mobile|phone|account|username)\b/i,
+      ],
+    },
+    "Unauthorized loan, credit card, or tax notices": {
+      label: "unauthorized loan, credit card, or tax notice",
+      requiredIndicators: [0, 1],
+      indicators: [
+        /\b(?:loan|credit card|cibil|credit report|credit bureau|equifax|experian|crif|tax notice|income tax|it notice|digital wallet|instant loan|personal loan|emi)\b/i,
+        /\b(?:unauthorized|unauthorised|fraud|fraudulent|not applied|never opened|never authorized|identity theft|sanctioned|disbursed|overdue|statement|notice|alert|inquiry|enquiry)\b/i,
+        /\b(?:pan|aadhaar|account number|loan account|card number|assessment year|amount|balance|due|date|lender|bank|nbfc)\b/i,
+      ],
+    },
+    "Telecom, SIM, or device compromise records": {
+      label: "telecom, SIM, or device compromise record",
+      requiredIndicators: [0, 1],
+      indicators: [
+        /\b(?:sim swap|duplicate sim|sim replacement|port[\s-]?out|e-?sim|cdr|call detail record\w*|isp log\w*|ip log\w*|remote[\s-]?access|anydesk|teamviewer|rustdesk|malware|spyware|stalkerware|imei|device log\w*)\b/i,
+        /\b(?:telecom|carrier|network|mobile number|sim|device|phone|handset|ip address|session|connection|unauthorized|unauthorised|deactivated|no signal|installed|access)\b/i,
+        /\b(?:date|time|timestamp|duration|location|tower|subscriber|provider|airtel|jio|vi|bsnl|log|ticket|request|serial)\b/i,
       ],
     },
   },
